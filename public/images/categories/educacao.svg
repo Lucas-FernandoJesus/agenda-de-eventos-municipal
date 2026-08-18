@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#1e3a8a" />
+    <path
+      d="M445 62 H515 Q535 62 548 78 V170 Q535 155 515 155 H445Z"
+      fill="#dbeafe"
+    />
+    <path
+      d="M548 78 Q561 62 581 62 H615 V155 H581 Q561 155 548 170Z"
+      fill="#bfdbfe"
+    />
+    <path d="M548 78 V170" stroke="#60a5fa" stroke-width="6" />
+    <path d="M0 285 Q160 225 320 285 T640 265 V360 H0Z"
+    fill="#1d4ed8" />
+    <text
+      x="48"
+      y="170"
+      fill="#ffffff"
+      font-family="system-ui, sans-serif"
+      font-size="52"
+      font-weight="700"
+    >
+      Educação
+    </text>
+    <text
+      x="50"
+      y="215"
+      fill="#dbeafe"
+      font-family="system-ui, sans-serif"
+      font-size="24"
+    >
+      Imagem padrão
+    </text>
+  </svg>

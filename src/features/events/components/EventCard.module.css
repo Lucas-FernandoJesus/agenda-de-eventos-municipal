@@ -1,0 +1,52 @@
+.card {
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 1rem;
+  background-color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgb(15 23 42 / 8%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+
+.card > :not(.image) {
+  margin-right: 1.25rem;
+  margin-left: 1.25rem;
+}
+
+.card > p:first-of-type {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.card h2 {
+  margin-top: 0.5rem;
+  color: #0f172a;
+}
+
+.card footer {
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.card footer p {
+  margin-top: 0;
+  color: #475569;
+  font-size: 0.875rem;
+}
+
+.card a {
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.card a:focus-visible {
+  outline: 0.1875rem solid #f59e0b;
+  outline-offset: 0.1875rem;
+}

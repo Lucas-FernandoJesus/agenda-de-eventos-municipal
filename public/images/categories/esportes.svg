@@ -1,0 +1,32 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#065f46" />
+    <circle cx="520" cy="105" r="68" fill="#d1fae5" />
+    <path
+      d="M470 105 H570 M520 55 V155 M485 70 L555 140 M555 70 L485
+      140"
+      stroke="#047857"
+      stroke-width="10"
+      stroke-linecap="round"
+    />
+    <path d="M0 290 Q180 230 360 290 T640 270 V360 H0Z"
+    fill="#047857" />
+    <text
+      x="48"
+      y="170"
+      fill="#ffffff"
+      font-family="system-ui, sans-serif"
+      font-size="52"
+      font-weight="700"
+    >
+      Esportes
+    </text>
+    <text
+      x="50"
+      y="215"
+      fill="#d1fae5"
+      font-family="system-ui, sans-serif"
+      font-size="24"
+    >
+      Imagem padrão
+    </text>
+  </svg>

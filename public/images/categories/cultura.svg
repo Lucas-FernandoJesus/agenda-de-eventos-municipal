@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+    <rect width="640" height="360" fill="#5b21b6" />
+    <circle cx="540" cy="80" r="56" fill="#fbbf24" />
+    <path d="M0 280 Q160 210 320 280 T640 260 V360 H0Z"
+    fill="#7c3aed" />
+    <text
+      x="48"
+      y="170"
+      fill="#ffffff"
+      font-family="system-ui, sans-serif"
+      font-size="52"
+      font-weight="700"
+    >
+      Cultura
+    </text>
+    <text
+      x="50"
+      y="215"
+      fill="#ede9fe"
+      font-family="system-ui, sans-serif"
+      font-size="24"
+    >
+      Imagem padrão
+    </text>
+  </svg>
