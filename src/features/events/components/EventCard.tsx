@@ -2,7 +2,7 @@ import type { Event } from "../types";
 import { formatEventDate } from "../utils/formatEventDate";
 import { formatEventPrice } from "../utils/formatEventPrice";
 import styles from "./EventCard.module.css";
-
+import { Link } from "react-router";
 interface EventCardProps {
   event: Event;
 }
@@ -15,6 +15,7 @@ function EventCard({ event }: EventCardProps) {
         src={event.category.defaultImage}
         alt={event.category.name}
       />
+      <Link to={`/eventos/${event.id}`}> Ver detalhes</Link>
       <p>{event.category.name}</p>
       <h2>{event.title}</h2>
       <p>

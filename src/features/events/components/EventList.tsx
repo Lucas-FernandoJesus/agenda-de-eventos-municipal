@@ -4,18 +4,24 @@ import styles from "./EventList.module.css";
 
 interface EventListProps {
   events: Event[];
+  ariaLabel?: string;
+  emptyMessage?: string;
 }
 
-function EventList({ events }: EventListProps) {
+function EventList({
+  events,
+  ariaLabel = "Próximos eventos",
+  emptyMessage = "Nenhum evento futuro encontrado.",
+}: EventListProps) {
   if (events.length === 0) {
     return (
       <p className={styles.empty} role="status">
-        Nenhum evento futuro encontrado.
+        {emptyMessage}
       </p>
     );
   }
   return (
-    <ul className={styles.list} aria-label="Próximos eventos">
+    <ul className={styles.list} aria-label={ariaLabel}>
       {events.map((event) => (
         <li key={event.id}>
           <EventCard event={event} />

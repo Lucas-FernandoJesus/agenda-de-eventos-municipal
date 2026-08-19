@@ -128,6 +128,15 @@ Este documento registra decisões permanentes. Hipóteses e sugestões ainda nã
 - **Consequência:** O histórico do navegador preserva filtros, não haverá guard administrativo provisório e cada entrega permanece pequena e demonstrável. Não haverá inicialmente rotas `/conta` ou `/meus-interesses` sem novo caso de uso.
 - **Status:** Aprovada.
 
+## DEC-015 — Checkpoint de progresso obrigatório em todo commit
+
+- **Data:** 2026-08-19
+- **Decisão:** Todo commit normal deve incluir uma atualização staged de `docs/PROGRESS.md`, mesmo quando a entrega estiver parcial. O checkpoint registra estado, trabalho concluído, pendências ou ponto de interrupção, verificações e próximo passo. Um hook versionado bloqueia o commit quando essa atualização estiver ausente ou sem a estrutura mínima.
+- **Contexto:** O catálogo e as rotas evoluíram enquanto `README.md`, `docs/ROADMAP.md` e `docs/PROGRESS.md` permaneceram descrevendo etapas anteriores. Interrupções no meio de uma entrega também precisam ser recuperáveis a partir do repositório, sem depender da memória da conversa.
+- **Alternativas:** Depender apenas de atualização manual sem validação; gerar e adicionar automaticamente um texto genérico durante o commit; manter um arquivo de log crescente fora do progresso.
+- **Consequência:** Cada clone ativa o hook com `npm run setup:hooks`; commits ficam bloqueados até existir um checkpoint fiel e staged. O hook não escreve nem adiciona arquivos automaticamente, evitando incluir mudanças não revisadas. O histórico do Git preserva os checkpoints anteriores. `--no-verify` não deve ser usado para contornar a regra.
+- **Status:** Aprovada.
+
 ## Modelo para novas decisões
 
 ### DEC-XXX — Título

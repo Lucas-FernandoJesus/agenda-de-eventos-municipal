@@ -16,6 +16,9 @@ export const events: Event[] = [
     startingPriceInCents: null,
     category: categories[0],
     source: fictionalSource,
+    locationUrl: "https://maps.app.goo.gl/p5437xKqjHj73b4v6",
+    registrationUrl: null,
+    updatedAt: "2026-08-19T08:00:00-03:00",
   },
   {
     id: "corrida-comunitaria-efapi-2026",
@@ -30,6 +33,10 @@ export const events: Event[] = [
     startingPriceInCents: 3500,
     category: categories[1],
     source: fictionalSource,
+    locationUrl: "https://maps.app.goo.gl/YNwRug7GTMr9mr1MA",
+    registrationUrl:
+      "https://example.com/inscricoes/corrida-comunitaria-efapi-2026",
+    updatedAt: "2026-08-19T08:00:00-03:00",
   },
   {
     id: "oficina-tecnologia-comunidade-2026",
@@ -45,5 +52,9 @@ export const events: Event[] = [
     startingPriceInCents: null,
     category: categories[2],
     source: fictionalSource,
+    locationUrl: "https://maps.app.goo.gl/jRi1SSGCERGQ1aR78",
+    registrationUrl:
+      "https://example.com/inscricoes/oficina-tecnologia-comunidade-2026",
+    updatedAt: "2026-08-19T08:00:00-03:00",
   },
 ];

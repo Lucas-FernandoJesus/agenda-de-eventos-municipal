@@ -30,6 +30,8 @@ Antes de planejar ou alterar código, leia:
 - Preserve alterações existentes e não relacionadas.
 - Use subagentes principalmente para análise e revisão em paralelo; nunca permita que vários agentes editem os mesmos arquivos simultaneamente.
 - Depois de uma entrega aprovada, atualize `docs/PROGRESS.md`. Registre decisões permanentes em `docs/DECISIONS.md`.
+- Antes de todo commit, atualize e adicione `docs/PROGRESS.md` com um checkpoint fiel, mesmo se a entrega estiver parcial. Registre estado, trabalho concluído, pendências ou ponto de interrupção, verificações executadas e próximo passo.
+- Não contorne o hook de checkpoint com `--no-verify`. Cada clone deve ativar os hooks versionados com `npm run setup:hooks`.
 - Em caso de conflito, `docs/PRODUCT.md` define o escopo, `docs/DECISIONS.md` contém as decisões aprovadas mais recentes e este `AGENTS.md` define o método de trabalho.
 
 ## Critérios de revisão

@@ -1390,12 +1390,13 @@ Não faça commit ainda.
 4. Execute os scripts de typecheck, lint, testes e build que existirem e forem aplicáveis;
 5. Confirme que não há segredos, arquivos .env reais, logs ou artefatos indevidos;
 6. Se houver ingestão, confirme que fixtures não contêm dados sensíveis, que a origem está atribuída e que reprocessar não duplica registros;
-7. Confirme que docs/SOURCES.md e docs/PROGRESS.md representam o estado real;
-8. Resuma as alterações;
-9. Liste os arquivos que devem ser incluídos;
-10. Sugira uma mensagem de commit em português no formato:
+7. Atualize docs/PROGRESS.md com o checkpoint deste commit, mesmo se a entrega estiver parcial, registrando estado, trabalho concluído, pendências ou ponto de interrupção, verificações e próximo passo;
+8. Confirme que docs/SOURCES.md e docs/PROGRESS.md representam o estado real;
+9. Resuma as alterações;
+10. Liste os arquivos que devem ser incluídos;
+11. Sugira uma mensagem de commit em português no formato:
    tipo(escopo): descrição curta
-11. Espere minha autorização para fazer o commit.
+12. Espere minha autorização para fazer o commit.
 ~~~
 
 ## Prompt R06B — Autorizar o commit
@@ -1405,12 +1406,13 @@ Autorizo o commit do checkpoint que você acabou de preparar.
 
 Inclua somente os arquivos aprovados na revisão anterior.
 
-1. Faça o commit com a mensagem aprovada;
-2. Não use amend;
-3. Não faça push;
-4. Informe o hash curto e a mensagem;
-5. Mostre o git status final;
-6. Pare.
+1. Confirme que o checkpoint atualizado de docs/PROGRESS.md está staged;
+2. Faça o commit com a mensagem aprovada e não contorne o hook com `--no-verify`;
+3. Não use amend;
+4. Não faça push;
+5. Informe o hash curto e a mensagem;
+6. Mostre o git status final;
+7. Pare.
 ~~~
 
 ## Prompt R07 — Avaliar mudança de escopo
@@ -1647,6 +1649,7 @@ Verifique todos os critérios de aceitação da entrega atual com evidências. S
 - Fonte publicamente acessível não significa automaticamente conteúdo livre para copiar ou republicar.
 - Se o roadmap aprovado mudar a ordem técnica de duas entregas, registre a decisão antes de mudar a sequência.
 - Quando uma instrução repetida começar a ocupar muitos prompts, transforme-a em uma regra curta no AGENTS.md.
+- Todo commit deve preservar em docs/PROGRESS.md um checkpoint fiel, inclusive quando o trabalho estiver parcial ou interrompido.
 
 ## Referências oficiais
 

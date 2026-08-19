@@ -1,5 +1,7 @@
 # Roadmap — Agenda da Cidade
 
+**Última atualização:** 2026-08-19
+
 O roadmap registra entregas verticais, dependências e critérios de aceitação, não prazos. Cada entrega será conduzida de forma educacional e concluída antes da próxima.
 
 ## MVP
@@ -35,11 +37,13 @@ Dependências adicionais para testes DOM não estão aprovadas automaticamente. 
 
 ## Em andamento
 
-- Planejamento aprovado e registrado pelo Prompt 02B.
+- Nenhuma nova entrega funcional foi iniciada depois da aprovação das rotas e detalhes.
+- O checkpoint atual reúne o Prompt 05 aprovado, a auditoria de coerência e a proteção de progresso em commits.
 
 ## Próxima entrega prática
 
-- Sprint 0 — Ambiente e base React, iniciado somente quando solicitado pelo Prompt 03.
+- Banco, migrações e RLS, correspondente ao Prompt 06, somente depois de confirmar que a conta e o projeto Supabase estão disponíveis.
+- Antes disso, preparar o checkpoint com o Prompt R06 e solicitar autorização separada para o commit.
 
 ## Concluído
 
@@ -47,11 +51,13 @@ Dependências adicionais para testes DOM não estão aprovadas automaticamente. 
 - Descoberta e aprovação para protótipo das fontes UFFS — Campus Chapecó, Câmara Municipal de Chapecó e Chapecó e Região Convention & Visitors Bureau.
 - Arquitetura de frontend, dados, ingestão, autenticação, RLS, rotas, datas e observabilidade aprovada.
 - Roadmap vertical e critérios de aceitação aprovados.
+- Entrega 1: Sprint 0 — ambiente e base React.
+- Entrega 2: catálogo público responsivo com dados fictícios, tipos, categorias, atribuição, estado vazio e teste de componente.
+- Entrega 3: rotas `/eventos`, `/eventos/realizados`, `/eventos/:eventoId`, redirecionamento de `/` e página 404, com detalhes, links externos, título e foco de página.
 
 ## Bloqueado ou condicionado
 
-- Não há bloqueio para o Sprint 0.
-- A etapa de banco depende da criação da conta e do projeto Supabase.
+- A etapa de banco depende da confirmação de acesso a uma conta e a um projeto Supabase; essa disponibilidade ainda não está registrada no repositório.
 - Toda coleta real depende dos gates técnicos e de reutilização registrados em `docs/SOURCES.md`.
 - A coleta real do Chapecó Convention permanece bloqueada até esclarecer reutilização.
 

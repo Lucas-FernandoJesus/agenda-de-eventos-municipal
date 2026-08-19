@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "setup:hooks": "git config --local core.hooksPath .githooks",
+    "check:progress": "node scripts/check-progress-checkpoint.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
