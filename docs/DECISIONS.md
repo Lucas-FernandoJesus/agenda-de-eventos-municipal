@@ -137,6 +137,42 @@ Este documento registra decisões permanentes. Hipóteses e sugestões ainda nã
 - **Consequência:** Cada clone ativa o hook com `npm run setup:hooks`; commits ficam bloqueados até existir um checkpoint fiel e staged. O hook não escreve nem adiciona arquivos automaticamente, evitando incluir mudanças não revisadas. O histórico do Git preserva os checkpoints anteriores. `--no-verify` não deve ser usado para contornar a regra.
 - **Status:** Aprovada.
 
+## DEC-016 — Observações de ingestão e projeções públicas seguras
+
+- **Data:** 2026-08-20
+- **Decisão:** Registrar cada observação de um item por execução em `source_record_observations`, mantendo snapshots brutos únicos por registro e hash. O catálogo lerá projeções com colunas públicas explícitas; tabelas-base e dados operacionais permanecerão administrativos. Administradores no frontend terão leitura interna, mas publicação, decisões, ativação de fontes e escrita da ingestão ocorrerão somente por comandos transacionais server-side.
+- **Contexto:** Um único vínculo entre snapshot bruto e execução não preservaria todas as reaparições do mesmo conteúdo, prejudicando `last_seen_at` e o cálculo seguro de ausências. Além disso, RLS restringe linhas, não colunas, e uma leitura pública direta de `events` ou `event_provenance` poderia expor metadados internos.
+- **Alternativas:** Atualizar o vínculo da execução no snapshot; duplicar o mesmo bruto a cada coleta; liberar tabelas-base publicamente; conceder DML direto ao administrador no navegador.
+- **Consequência:** Reprocessamentos mantêm um snapshot por hash e uma observação auditável por execução. O catálogo recebe apenas campos seguros, a cadeia de proveniência permanece íntegra e decisões administrativas não contornam as validações transacionais.
+- **Status:** Aprovada.
+
+## DEC-017 — Supabase CLI versionada para migrações e testes locais
+
+- **Data:** 2026-08-20
+- **Decisão:** Usar a Supabase CLI como dependência de desenvolvimento com versão exata e scripts npm explícitos para inicialização, subida, reset, testes e parada do ambiente local. Scripts de reset usam `--local`; ligação e escrita no projeto remoto exigem uma atividade e autorização separadas.
+- **Contexto:** O Prompt 06 precisa provar que migrações, constraints e RLS podem ser recriadas e testadas de forma versionada. Vite, npm e o Dashboard do Supabase não executam nem preservam sozinhos esse fluxo local reprodutível.
+- **Alternativas:** Executar SQL manualmente no Dashboard e registrar os arquivos depois, com maior risco de drift; manter somente revisão estática do SQL, sem comprovar o comportamento real do PostgreSQL.
+- **Consequência:** Cada clone usa a mesma versão da CLI e pode executar `db reset` e pgTAP localmente. O custo é manter a versão da CLI, baixar suas imagens e disponibilizar um runtime compatível com Docker; atualizações devem ser deliberadas. O pacote permanece fora das dependências de runtime do frontend.
+- **Status:** Aprovada.
+
+## DEC-018 — Contexto seletivo com orçamento verificável
+
+- **Data:** 2026-08-20
+- **Decisão:** Manter `AGENTS.md` e `docs/PROGRESS.md` como contexto obrigatório mínimo e consultar os demais documentos autoritativos por seção, conforme o assunto da atividade. Um script sem dependências estima o custo por caracteres, aplica limite rígido ao contexto obrigatório e avisa sobre documentos sob demanda que devem ser divididos ou resumidos. O hook mede as versões staged antes do commit.
+- **Contexto:** A leitura integral de produto, arquitetura, roadmap, decisões, progresso e fontes em toda atividade repetia informações estáveis e consumia contexto mesmo quando apenas uma área era relevante. A primeira medição estimou 18.558 tokens no modelo anterior e 4.162 no contexto mínimo, com economia potencial de 77,6% por atividade.
+- **Alternativas:** Continuar lendo todos os documentos; depender apenas de disciplina sem medição; adicionar uma biblioteca de tokenização exata.
+- **Consequência:** O desenvolvimento usa roteamento por assunto e orçamento versionado em `docs/context-budget.json`. A estimativa de quatro caracteres por token é deliberadamente aproximada e não substitui precisão, segurança ou leitura integral quando houver conflito, auditoria ampla ou mudança transversal. Os prompts ficam separados por número em `docs/prompts/`, com índice, links e limites verificados automaticamente; o arquivo monolítico não pode coexistir com eles.
+- **Status:** Aprovada.
+
+## DEC-019 — Chamada única para commit e push da main
+
+- **Data:** 2026-08-20
+- **Decisão:** A chamada `FAZER COMMIT` autoriza, em uma única rotina, revisar o estado, atualizar o checkpoint, verificar, criar um commit normal e fazer push exclusivamente para `origin/main`. A autorização não inclui amend, force push, deploy, troca de branch ou alteração de remoto.
+- **Contexto:** A rotina anterior exigia um prompt para preparar o checkpoint, outro para autorizar o commit e encerrava antes do push. Isso criava uma etapa redundante e podia deixar o computador de casa sem o estado versionado mais recente.
+- **Alternativas:** Manter autorizações separadas; fazer somente commit local; criar um script que escolha arquivos e mensagem automaticamente.
+- **Consequência:** `docs/prompts/r06-fazer-commit.md` é a fonte única da rotina. Ela interrompe antes do commit em caso de verificação inválida e preserva o commit local se o push falhar, sem reescrever histórico. Seleção de arquivos e mensagem continuam sendo revisadas a cada execução.
+- **Status:** Aprovada.
+
 ## Modelo para novas decisões
 
 ### DEC-XXX — Título

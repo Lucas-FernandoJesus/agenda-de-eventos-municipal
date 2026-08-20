@@ -1,79 +1,51 @@
 # Progresso — Agenda da Cidade
 
-- **Última atualização:** 2026-08-19
-- **Etapa atual:** Entregas 1 a 3 do roadmap concluídas; Prompt 05 — Rotas e detalhes aprovado. Auditoria de coerência e mecanismo de checkpoint de commits concluídos.
-- **Última entrega aprovada:** Rotas do catálogo e detalhes, incluindo `/eventos`, `/eventos/realizados`, detalhe por identificador estável, tratamento de evento inexistente, redirecionamento da raiz, página 404, título e foco de página.
-- **Próxima atividade prática:** Depois deste checkpoint, confirmar o acesso ao Supabase e iniciar o Prompt 06 — Banco, migrações e RLS.
-- **Bloqueios:** A disponibilidade de conta e projeto Supabase ainda não está registrada. Antes de coleta real, permanecem os gates de termos ou reutilização, `robots.txt` quando aplicável, orçamento HTTP, comportamento técnico e identificação do coletor. A coleta do Chapecó Convention continua bloqueada até esclarecimento da reutilização.
-- **Decisões pendentes:** Confirmação do ambiente Supabase; validações específicas para ativar UFFS e Câmara; esclarecimento de reutilização do Chapecó Convention; eventual dependência para testes em DOM deverá ser justificada e aprovada antes da instalação.
-- **Comandos de verificação disponíveis:** `npm run setup:hooks`, `npm run check:progress`, `npm run dev`, `npm run build`, `npm run typecheck`, `npm run lint`, `npm run test`, `npm run preview` e `git status`.
+- **Última atualização:** 2026-08-20
+- **Etapa atual:** Entregas 1 a 3 concluídas; Prompt 06 — Banco, migrações e RLS em andamento, com a atividade vertical de categorias preparada e revisada estaticamente.
+- **Última entrega aprovada:** Rotas do catálogo e detalhes, incluindo catálogo, realizados, detalhe válido ou inexistente, redirecionamento da raiz, 404, título e foco de página.
+- **Próxima atividade prática:** Reiniciar o Windows, iniciar o Docker Desktop e executar `npm run supabase:start`, `npm run supabase:db:reset` e `npm run supabase:test:db`.
+- **Bloqueio atual:** Docker Desktop 4.87.0 está instalado e WSL/Plataforma de Máquina Virtual foram habilitados, mas o Windows precisa ser reiniciado. O reset e os 19 testes pgTAP ainda não foram executados.
+- **Decisões pendentes:** Confirmar a versão principal do PostgreSQL remoto antes de futura ligação; concluir gates da UFFS e Câmara; esclarecer a reutilização do Chapecó Convention; justificar eventual dependência para testes em DOM.
 
-## Planejamento registrado
+## Estado implementado
 
-- React no navegador e ingestão exclusivamente em Edge Functions.
-- PostgreSQL com bruto e normalização versionados, evento canônico separado e proveniência pública segura.
-- RLS em todas as tabelas expostas e administração por `admin_memberships` sem autopromoção.
-- Publicação transacional e revisão conservadora de correspondências incertas.
-- Datas em `timestamptz`, exibição em `America/Sao_Paulo` e dinheiro em centavos com apresentação BRL.
-- Autenticação antes da área administrativa.
-- Entregas administrativas e de catálogo real divididas em incrementos menores.
-- Acessibilidade, estados assíncronos, responsividade e testes aplicados durante cada entrega.
+- React 19, TypeScript 6, Vite 8, React Router, CSS Modules, Oxlint e Vitest.
+- Três eventos fictícios de Chapecó com categoria, atribuição, datas em `America/Sao_Paulo` e valores em BRL.
+- Rotas `/eventos`, `/eventos/realizados`, `/eventos/:eventoId`, redirecionamento de `/` e página 404.
+- Supabase CLI `2.115.0`, configuração somente local, migração inicial de categorias e teste pgTAP com 19 asserções.
+- Nenhuma ligação com o Supabase remoto; sem autenticação, Edge Functions, coletores ou dados reais.
 
-## Estado da implementação
+## Prompt 06 em andamento
 
-Existe uma aplicação React 19 com TypeScript 6, Vite 8, React Router em modo declarativo, CSS Modules, Oxlint e Vitest. O catálogo usa três eventos fictícios de Chapecó, três categorias com imagens padrão e uma fonte fictícia explicitamente atribuída.
+- `supabase/migrations/20260820000100_create_categories.sql` cria categorias, constraints, trigger de `updated_at`, RLS e leitura pública somente de registros ativos.
+- `anon` e `authenticated` não possuem escrita; leitura administrativa de inativos aguarda `admin_memberships` e `is_admin()`.
+- `supabase/tests/database/categories.test.sql` verifica estrutura, seed, privilégios, visibilidade, negação de escrita, constraints e trigger.
+- A revisão estática de SQL, RLS, configuração, variáveis e segredos foi aprovada. A execução PostgreSQL permanece pendente após reinicialização.
 
-As rotas atuais são:
+## Verificações e achados atuais
 
-- `/` redireciona para `/eventos`;
-- `/eventos` exibe o catálogo fictício;
-- `/eventos/realizados` exibe os encerrados pela data final e possui estado vazio específico;
-- `/eventos/:eventoId` busca o evento pelo identificador e mostra detalhes ou estado de evento não encontrado;
-- `*` exibe a página não encontrada.
+- Em 2026-08-20 passaram `npm run check:context`, typecheck, lint, cinco testes, build e `git diff --check`.
+- No navegador, as rotas atuais, foco no `h1`, estado vazio, Console limpo e ausência de rolagem horizontal em 360 px foram confirmados.
+- Nenhum padrão de credencial real foi encontrado; `.env.example` contém apenas variáveis públicas vazias.
+- Pendências futuras: classificação temporal compartilhada no Prompt 13; nomes acessíveis, imagem decorativa e contraste de foco no Prompt 14; testes da rota dinâmica em atividade de testes apropriada.
+- O hook exige `docs/PROGRESS.md` staged, mas a revisão manual do último checkpoint continua obrigatória antes de todo commit.
 
-Os detalhes exibem categoria, resumo, público-alvo, início, término, endereço, bairro, preço em BRL, mapa, inscrição quando existente, atribuição, link da fonte e data da última atualização. Datas são apresentadas em `America/Sao_Paulo`. Links externos usam nova aba com `rel="noreferrer"`.
+## Eficiência de contexto
 
-As verificações realizadas em 2026-08-19 passaram: typecheck, lint sem avisos, cinco testes e build de produção. A navegação para eventos realizados foi verificada no navegador com URL, título, foco no `h1`, estado vazio, retorno ao catálogo, Console sem erros e sem rolagem horizontal em 360 px.
-
-Não há configuração do Supabase, migrações, Edge Functions, coletores, autenticação ou dados reais. As funcionalidades atuais de eventos usam somente fixtures locais.
-
-As três fontes aprovadas para protótipo continuam registradas em `docs/SOURCES.md`. Nenhuma coleta em massa foi executada e nenhuma fonte está habilitada para coleta real nesta etapa.
-
-## Entregas concluídas
-
-1. **Governança e planejamento:** instruções, agentes revisores, produto, arquitetura, roadmap, decisões, progresso, critérios de revisão e fontes avaliadas.
-2. **Sprint 0 — Ambiente e base React (Prompt 03):** aplicação mínima, scripts, Router, CSS Modules, lint, tipos, teste e build.
-3. **Catálogo público com dados fictícios (Prompt 04):** tipos, dados fictícios, categorias, fonte, cartões, lista responsiva, estado vazio, atribuição e teste relevante.
-4. **Rotas e detalhes (Prompt 05):** navegação, parâmetros, detalhes, links externos, preço, datas, evento inexistente, 404, realizados, títulos e foco.
-
-## Auditoria de coerência — 2026-08-19
-
-### Alinhamentos confirmados
-
-- O problema, a cidade inicial, os papéis, o escopo do MVP e os itens pós-MVP permanecem coerentes com `kit-prompts-agenda-cidade.md` e `docs/PRODUCT.md`.
-- A stack implementada é a aprovada e nenhuma dependência adicional foi introduzida.
-- O frontend usa somente dados fictícios; não há coleta no navegador, Supabase antecipado, segredo, credencial ou funcionalidade fora do MVP.
-- Fonte e atribuição estão visíveis nos cartões e detalhes; datas e dinheiro seguem as decisões de fuso e BRL.
-- A mudança de ordem que coloca autenticação antes da administração está registrada em DEC-014 e prevalece sobre a ordem resumida original do kit.
-- A aplicação avançou verticalmente e não antecipou banco, ingestão, autenticação ou administração.
-
-### Pendências conhecidas, sem antecipação de escopo
-
-- Confirmar e registrar a disponibilidade do projeto Supabase antes do Prompt 06.
-- Ampliar a cobertura automatizada da rota dinâmica para um evento existente e para um `eventoId` inexistente em uma próxima atividade de testes.
-- A separação temporal completa, incluindo fronteiras de meia-noite, eventos de vários dias e atualização enquanto a aplicação permanece aberta, pertence ao Prompt 13.
-- A revisão completa de nomes acessíveis repetidos, consistência visual das páginas, contraste e navegação por teclado pertence ao Prompt 14, sem impedir o estado atual do catálogo fictício.
-- Dados reais, RLS, autenticação, ingestão, idempotência e proveniência continuam não implementados porque pertencem às próximas entregas.
+- `AGENTS.md` exige somente este arquivo por completo e roteia os demais documentos autoritativos por assunto e seção.
+- `npm run check:context` aplica orçamento ao contexto obrigatório; o pre-commit mede as versões staged.
+- Os prompts foram preservados em 45 arquivos sob `docs/prompts/`, com índice, links, identificadores e limite individual verificados. `FAZER COMMIT` agora reúne checkpoint, commit e push seguro para `origin/main`; o antigo R06B foi removido. O monólito de origem tinha SHA-256 `0fdbd3833b15f2342d7585e309f1e63eae907d20addd1a01ab1414ade9635fb3`.
+- Limites e procedimento de melhoria estão em `docs/context-budget.json` e `docs/CONTEXT_EFFICIENCY.md`. O histórico detalhado dos checkpoints anteriores permanece no Git, não neste contexto obrigatório.
 
 ## Último checkpoint de commit
 
-- **Data do checkpoint:** 2026-08-19
-- **Estado do checkpoint:** Entrega aprovada e checkpoint preparado para commit.
-- **Concluído neste checkpoint:** Prompt 05 com rotas e detalhes; rota de eventos realizados; auditoria de coerência; atualização de documentação; regra e hook versionado para checkpoints obrigatórios.
-- **Pendente ou interrompido:** Confirmação de acesso ao Supabase; itens futuros listados na auditoria sem implementação antecipada.
-- **Verificações:** Typecheck, lint sem avisos, cinco testes e build aprovados após as alterações. No navegador, raiz, catálogo, detalhe válido, evento inexistente, realizados e 404 foram validados com títulos e foco corretos; o Console ficou sem erros e não houve rolagem horizontal em 360 px. O hook foi ativado em `.githooks` e bloqueou corretamente a tentativa sem `docs/PROGRESS.md` staged.
-- **Próximo passo:** Confirmar o ambiente Supabase e iniciar o Prompt 06 — Banco, migrações e RLS.
+- **Data do checkpoint:** 2026-08-20
+- **Estado do checkpoint:** Prompt 06 parcial e verificável; ambiente local e atividade de categorias preparados, com execução PostgreSQL bloqueada até a reinicialização.
+- **Concluído neste checkpoint:** Supabase CLI local versionada; migração e 19 testes de categorias; instalação documentada de Docker/WSL; auditoria de integridade; orçamento seletivo de contexto; prompts divididos; rotina `FAZER COMMIT` unificada com push para `origin/main`.
+- **Pendente ou interrompido:** Reiniciar o Windows, iniciar o engine Docker e obter reset limpo com 19/19 pgTAP; depois continuar as atividades verticais do Prompt 06.
+- **Verificações:** Contexto, typecheck, lint, cinco testes, build, diff e navegação manual aprovados; SQL/RLS revisados estaticamente. Reset e pgTAP ainda não executados pelo bloqueio ambiental registrado.
+- **Próximo passo:** Reiniciar o Windows e validar localmente a migração e os testes do banco.
 
 ## Política de checkpoints
 
-Todo commit deve alterar e incluir este arquivo. O último checkpoint precisa registrar o estado real mesmo quando uma atividade for interrompida. O hook versionado em `.githooks/pre-commit` valida a presença da alteração staged e dos campos mínimos, mas não escreve nem adiciona arquivos automaticamente. Os checkpoints anteriores permanecem recuperáveis pelo histórico do Git.
+Todo commit deve alterar e incluir este arquivo com estado, concluído, pendência, verificações e próximo passo fiéis. O hook valida a versão staged, não escreve arquivos e não deve ser contornado com `--no-verify`. Checkpoints antigos permanecem no histórico do Git.

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "charactersPerEstimatedToken": 4,
+  "maximumAlwaysReadEstimatedTokens": 3600,
+  "promptDirectory": {
+    "path": "docs/prompts",
+    "index": "docs/prompts/README.md",
+    "expectedPromptCount": 37,
+    "expectedMarkdownFileCount": 45,
+    "maxEstimatedTokensPerFile": 3000
+  },
+  "forbiddenFiles": ["kit-prompts-agenda-cidade.md"],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "usage": "always",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 1600
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "usage": "always",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 2400
+    },
+    {
+      "path": "docs/PRODUCT.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 6000
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 8000
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 4000
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 7000
+    },
+    {
+      "path": "docs/SOURCES.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": true,
+      "maxEstimatedTokens": 4000
+    },
+    {
+      "path": "docs/CODE_REVIEW.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": false,
+      "maxEstimatedTokens": 1500
+    },
+    {
+      "path": "docs/LOCAL_SETUP.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": false,
+      "maxEstimatedTokens": 3500
+    },
+    {
+      "path": "docs/CONTEXT_EFFICIENCY.md",
+      "usage": "on-demand",
+      "legacyAlwaysRead": false,
+      "maxEstimatedTokens": 3000
+    }
+  ]
+}

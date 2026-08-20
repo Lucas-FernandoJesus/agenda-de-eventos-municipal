@@ -1,6 +1,6 @@
 # Roadmap — Agenda da Cidade
 
-**Última atualização:** 2026-08-19
+**Última atualização:** 2026-08-20
 
 O roadmap registra entregas verticais, dependências e critérios de aceitação, não prazos. Cada entrega será conduzida de forma educacional e concluída antes da próxima.
 
@@ -37,13 +37,15 @@ Dependências adicionais para testes DOM não estão aprovadas automaticamente. 
 
 ## Em andamento
 
-- Nenhuma nova entrega funcional foi iniciada depois da aprovação das rotas e detalhes.
-- O checkpoint atual reúne o Prompt 05 aprovado, a auditoria de coerência e a proteção de progresso em commits.
+- Prompt 06 — Banco, migrações e RLS: ambiente Supabase disponível, plano de modelo e acesso aprovado e primeira atividade vertical de categorias preparada.
+- A Supabase CLI está versionada, `supabase/config.toml` foi criado e a primeira migração possui um teste pgTAP com constraints, privilégios e comportamento da RLS.
+- A migração ainda não foi executada. O Docker Desktop 4.87.0 foi instalado e os recursos WSL e Plataforma de Máquina Virtual foram habilitados, mas o Windows precisa ser reiniciado para disponibilizar o engine. O projeto remoto permanece intencionalmente desconectado.
 
 ## Próxima entrega prática
 
-- Banco, migrações e RLS, correspondente ao Prompt 06, somente depois de confirmar que a conta e o projeto Supabase estão disponíveis.
-- Antes disso, preparar o checkpoint com o Prompt R06 e solicitar autorização separada para o commit.
+- Reiniciar o Windows e confirmar que o engine do Docker Desktop está operacional.
+- Executar localmente `npm run supabase:start`, `npm run supabase:db:reset` e `npm run supabase:test:db`; corrigir qualquer falha antes de aprovar a atividade de categorias.
+- Depois da validação local, preparar o checkpoint e solicitar autorização separada para o commit.
 
 ## Concluído
 
@@ -57,7 +59,8 @@ Dependências adicionais para testes DOM não estão aprovadas automaticamente. 
 
 ## Bloqueado ou condicionado
 
-- A etapa de banco depende da confirmação de acesso a uma conta e a um projeto Supabase; essa disponibilidade ainda não está registrada no repositório.
+- A execução local das migrações e dos testes de banco depende da reinicialização pendente do Windows e da confirmação de que o engine do Docker Desktop iniciou corretamente.
+- A versão principal do PostgreSQL remoto deve ser confirmada antes de qualquer futura ligação entre o repositório e o projeto Supabase.
 - Toda coleta real depende dos gates técnicos e de reutilização registrados em `docs/SOURCES.md`.
 - A coleta real do Chapecó Convention permanece bloqueada até esclarecer reutilização.
 

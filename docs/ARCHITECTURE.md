@@ -112,12 +112,20 @@ Estados controlados serão armazenados como `text` com `CHECK` nomeado, evitando
 
 - identidade lógica durável do item dentro da fonte;
 - identificador externo, quando existir, ou URL canônica como fallback;
+- chave de identidade imutável e única dentro da fonte, derivada por regra versionada do adaptador;
 - primeira e última observação;
 - quantidade de execuções completas em que esteve ausente.
 
+#### `source_record_observations`
+
+- vínculo entre execução, registro lógico e snapshot bruto observado;
+- uma única observação de cada registro por execução;
+- preservação de cada reaparição sem duplicar o snapshot bruto;
+- base para atualizar `last_seen_at` e contabilizar ausências somente depois de execuções completas.
+
 #### `raw_source_items`
 
-- vínculo com fonte, registro lógico e execução;
+- vínculo com o registro lógico; fonte e execuções são derivadas pela cadeia de relacionamentos;
 - URL original, tipo de conteúdo e representação bruta suficiente para auditoria;
 - hash do conteúdo;
 - `fetched_at`, `last_seen_at` e versão do coletor;
@@ -150,6 +158,7 @@ Estados controlados serão armazenados como `text` com `CHECK` nomeado, evitando
 - vínculo entre evento, registro da fonte e item normalizado que sustenta a versão atual;
 - indicador de proveniência principal;
 - snapshot público seguro com nome da fonte, texto de atribuição e URL original;
+- integridade entre registro, bruto e normalização garantida pelo banco;
 - nenhuma configuração administrativa da fonte exposta ao catálogo.
 
 #### `interests`
@@ -166,16 +175,24 @@ Estados controlados serão armazenados como `text` com `CHECK` nomeado, evitando
 - estados que exigem decisão possuem motivo;
 - fonte habilitada precisa estar aprovada e operacionalmente liberada;
 - uma única execução `queued` ou `running` por fonte;
+- uma observação por execução e registro lógico;
 - uma versão bruta por registro lógico e hash;
 - uma normalização por item bruto e versão do parser;
 - uma relação de proveniência por evento e registro da fonte;
+- no máximo uma proveniência principal por evento;
+- toda proveniência referencia uma normalização pertencente ao mesmo registro lógico;
 - um interesse por usuário e evento;
 - relações de auditoria e proveniência usam `RESTRICT` ou `NO ACTION`; `CASCADE` fica limitado aos vínculos pessoais adequados;
 - todos os FKs usados em joins terão índice;
 - índices iniciais cobrem execuções por fonte/data, itens por identidade/hash, normalizados por estado e eventos publicados por início, término e categoria;
+- tabelas mutáveis mantêm `updated_at` por trigger, sem depender de cada cliente lembrar de atualizar o campo;
 - não haverá unicidade por título/data/local, índice GIN no bruto ou extensão de busca sem evidência de necessidade.
 
 A transição para `published` será uma operação transacional controlada pelo servidor. Ela validará campos obrigatórios, categoria ativa e ao menos uma proveniência válida.
+
+Candidatos e normalizações podem preservar campos desconhecidos como `NULL`. Restrições estruturais sempre válidas permanecem no banco, enquanto a completude exigida para o catálogo é validada na transição transacional para `published`, sem inventar duração, preço, local ou acesso público.
+
+O catálogo usará projeções públicas com listas explícitas de campos seguros para eventos e atribuições. As tabelas-base `events` e `event_provenance` permanecem administrativas porque RLS restringe linhas, não colunas.
 
 ## Ingestão
 
@@ -285,16 +302,20 @@ RLS será habilitada em todas as tabelas do schema exposto, com privilégios des
 
 | Recurso | Visitante | Usuário | Administrador | Server-side |
 | --- | --- | --- | --- | --- |
-| Eventos | Lê publicados | Lê publicados | Lê todos; mutação controlada | Completo |
-| Proveniência | De evento publicado | Igual | Leitura administrativa | Completo |
-| Categorias | Leitura | Leitura | Gerência controlada | Completo |
+| Projeção pública de eventos | Lê publicados e campos seguros | Igual | Igual | Completo |
+| `events` base | Nenhum | Nenhum | Leitura de todos | Escrita e transições controladas |
+| Projeção pública de atribuição | De evento publicado | Igual | Igual | Completo |
+| `event_provenance` base | Nenhum | Nenhum | Leitura administrativa | Completo |
+| Categorias | Lê ativas | Lê ativas | Leitura de todas | Gerência controlada |
 | Perfil | Nenhum | Próprio | Apenas o próprio | Completo |
-| Interesses | Nenhum | CRUD dos próprios | Apenas os próprios | Completo |
-| Fontes | Nenhum | Nenhum | Leitura e comandos | Completo |
+| Interesses | Nenhum | `SELECT`, `INSERT` e `DELETE` dos próprios | Apenas os próprios | Completo |
+| Fontes | Nenhum | Nenhum | Leitura | Escrita e comandos controlados |
 | Execuções | Nenhum | Nenhum | Leitura | Completo |
+| Registros lógicos | Nenhum | Nenhum | Leitura | Completo |
+| Observações por execução | Nenhum | Nenhum | Leitura | Completo |
 | Brutos | Nenhum | Nenhum | Leitura | Completo |
-| Normalizados | Nenhum | Nenhum | Leitura e decisões | Completo |
-| Associação admin | Nenhum | Nenhum | Sem autopromoção | Completo |
+| Normalizados | Nenhum | Nenhum | Leitura | Escrita e decisões controladas |
+| Associação admin | Nenhum | Sem acesso direto | Sem escrita ou autopromoção | Provisionamento privilegiado |
 
 Regras complementares:
 
@@ -302,9 +323,12 @@ Regras complementares:
 - `INSERT` usa `WITH CHECK`;
 - `UPDATE` usa `USING` e `WITH CHECK`;
 - interesse exige `user_id = auth.uid()` e evento publicado;
-- usuário altera somente campos explicitamente permitidos do próprio perfil;
+- interesse não possui operação `UPDATE` para papéis do frontend;
+- usuário altera somente `display_name` do próprio perfil; identidade e timestamps não são editáveis;
 - `is_admin()` será sem parâmetros, `SECURITY DEFINER`, com `search_path` fixo e execução restrita;
-- views públicas usam comportamento do invocador ou ficam fora do schema exposto;
+- projeções públicas usam comportamento do invocador, lista explícita de colunas e não expõem tabelas-base administrativas;
+- administradores no frontend possuem leitura administrativa, mas não DML direto sobre ingestão, publicação, fontes ou associações;
+- publicação, rejeição, ocultação, duplicidade, ativação de fonte e escrita de ingestão ocorrem somente por comandos transacionais server-side;
 - sincronização manual valida JWT e associação administrativa antes de criar cliente privilegiado;
 - `service role key` permanece somente em segredo server-side.
 
