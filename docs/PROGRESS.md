@@ -1,10 +1,10 @@
 # Progresso — Agenda da Cidade
 
-- **Última atualização:** 2026-08-20
-- **Etapa atual:** Entregas 1 a 3 concluídas; Prompt 06 — Banco, migrações e RLS em andamento, com categorias aprovadas e a estrutura inicial de `profiles` implementada parcialmente.
-- **Última entrega aprovada:** Atividade vertical de categorias, com migração reaplicada localmente e 19/19 testes pgTAP aprovados.
-- **Próxima atividade prática:** Adicionar ao teste de `profiles` as asserções de chave estrangeira e ordem dos timestamps para completar o plano de 8 testes; depois implementar criação automática, privilégios e RLS.
-- **Bloqueio atual:** `profiles.test.sql` planeja 8 testes, mas executa apenas 6; o pgTAP termina com `Bad plan` até as duas asserções faltantes serem adicionadas.
+- **Última atualização:** 2026-08-21
+- **Etapa atual:** Entregas 1 a 3 concluídas; Prompt 06 — Banco, migrações e RLS em andamento, com as verticais de categorias e perfis aprovadas localmente.
+- **Última entrega aprovada:** Perfis vinculados ao Supabase Auth, criados automaticamente, protegidos por privilégios por coluna e RLS, com 18/18 testes pgTAP aprovados.
+- **Próxima atividade prática:** Modelar `admin_memberships` e a função `is_admin()` com provisionamento privilegiado e testes negativos; depois integrar a leitura administrativa de categorias inativas.
+- **Bloqueio atual:** Nenhum bloqueio técnico local; o projeto Supabase remoto permanece intencionalmente desconectado.
 - **Decisões pendentes:** Confirmar a versão principal do PostgreSQL remoto antes de futura ligação; concluir gates da UFFS e Câmara; esclarecer a reutilização do Chapecó Convention; justificar eventual dependência para testes em DOM.
 
 ## Estado implementado
@@ -12,9 +12,9 @@
 - React 19, TypeScript 6, Vite 8, React Router, CSS Modules, Oxlint e Vitest.
 - Três eventos fictícios de Chapecó com categoria, atribuição, datas em `America/Sao_Paulo` e valores em BRL.
 - Rotas `/eventos`, `/eventos/realizados`, `/eventos/:eventoId`, redirecionamento de `/` e página 404.
-- Supabase CLI `2.115.0`, configuração somente local, migração inicial de categorias e teste pgTAP com 19 asserções.
-- Migração parcial de `profiles` com vínculo a `auth.users`, `display_name`, timestamps e constraints de nome e ordem temporal.
-- Teste parcial de `profiles` comprova tabela, chave primária, nome opcional, nome válido e rejeição de nome vazio ou com espaços externos.
+- Supabase CLI `2.115.0`, configuração somente local, migração de categorias e teste pgTAP com 19 asserções.
+- `profiles` possui vínculo a `auth.users`, criação automática, timestamps automáticos, constraints, privilégios mínimos e RLS para leitura e atualização do próprio perfil.
+- `authenticated` lê somente o próprio perfil e atualiza somente `display_name`; `anon` não acessa perfis e identidade ou timestamps não são editáveis pelo frontend.
 - Nenhuma ligação com o Supabase remoto; sem autenticação, Edge Functions, coletores ou dados reais.
 
 ## Prompt 06 em andamento
@@ -24,15 +24,15 @@
 - `supabase/tests/database/categories.test.sql` verifica estrutura, seed, privilégios, visibilidade, negação de escrita, constraints e trigger.
 - `npm run supabase:start`, `npm run supabase:db:reset` e `npm run supabase:test:db` concluíram com sucesso, incluindo 19/19 asserções pgTAP.
 - As revisões pós-execução de segurança do banco e ingestão aprovaram a atividade de categorias sem bloqueios.
-- `supabase/migrations/20260820000200_create_profiles.sql` inicia a vertical de perfis, ainda sem trigger de criação automática, privilégios ou RLS.
-- `supabase/tests/database/profiles.test.sql` contém 6 asserções válidas, mas declara plano de 8; faltam os testes de FK e ordem dos timestamps.
+- `supabase/migrations/20260820000200_create_profiles.sql` cria perfis automaticamente após inserção em `auth.users`, mantém `updated_at`, revoga privilégios amplos e libera somente leitura e atualização de `display_name` do próprio perfil.
+- A função de criação automática usa `SECURITY DEFINER`, `search_path` vazio, nomes qualificados e não pode ser chamada diretamente por `public`.
+- `supabase/tests/database/profiles.test.sql` executa 18 asserções de estrutura, constraints, triggers, privilégios e isolamento entre usuários; a suíte completa possui 37 testes pgTAP.
 
 ## Verificações e achados atuais
 
-- Em 2026-08-20 passaram `npm run check:context`, typecheck, lint, cinco testes, build e `git diff --check`.
-- Em 2026-08-20 também passaram o reset local completo e 19/19 testes pgTAP de categorias.
-- A migração parcial de `profiles` foi aplicada por reset local e os 19 testes de categorias continuam passando.
-- O teste de banco mais recente falhou somente por plano incompleto: 8 planejados, 6 executados e nenhuma das 6 asserções executadas falhou.
+- Em 2026-08-21 passaram `npm run check:context`, typecheck, lint, cinco testes Vitest, build e `git diff --check`.
+- Em 2026-08-21 também passaram o reset local completo e 37/37 testes pgTAP: 19 de categorias e 18 de perfis.
+- A revisão de segurança confirmou RLS ativa, ausência de acesso anônimo, isolamento por `auth.uid()` e atualização restrita a `display_name`; nenhuma regra de ingestão é aplicável a esta vertical.
 - No navegador, as rotas atuais, foco no `h1`, estado vazio, Console limpo e ausência de rolagem horizontal em 360 px foram confirmados.
 - Nenhum padrão de credencial real foi encontrado; `.env.example` contém apenas variáveis públicas vazias.
 - Pendências futuras: classificação temporal compartilhada no Prompt 13; nomes acessíveis, imagem decorativa e contraste de foco no Prompt 14; testes da rota dinâmica em atividade de testes apropriada.
@@ -47,12 +47,12 @@
 
 ## Último checkpoint de commit
 
-- **Data do checkpoint:** 2026-08-20
-- **Estado do checkpoint:** Prompt 06 parcial; categorias aprovadas e estrutura inicial de `profiles` criada, com teste pgTAP interrompido por plano incompleto.
-- **Concluído neste checkpoint:** Reset local e 19/19 testes de categorias; tabela `profiles` com FK, dados básicos e constraints; seis asserções de perfil executadas sem falha.
-- **Pendente ou interrompido:** Acrescentar duas asserções para corresponder a `plan(8)`; depois criar perfil automaticamente, configurar grants por coluna, habilitar RLS e testar autorização.
-- **Verificações:** Migração parcial aplicada por reset; categorias aprovadas; pgTAP de perfil executou 6 asserções válidas, mas a suíte terminou com `Bad plan` porque 8 foram planejadas.
-- **Próximo passo:** Retomar em `supabase/tests/database/profiles.test.sql`, adicionando os testes de FK (`23503`) e `updated_at >= created_at` (`23514`).
+- **Data do checkpoint:** 2026-08-21
+- **Estado do checkpoint:** Prompt 06 parcial; categorias e perfis aprovados localmente, sem ligação com o Supabase remoto.
+- **Concluído neste checkpoint:** Criação automática de perfil, trigger de `updated_at`, grants por coluna, políticas RLS de leitura e atualização do próprio perfil e 18 testes de autorização e integridade.
+- **Pendente ou interrompido:** Criar `admin_memberships`, `is_admin()` e as demais tabelas do modelo; a leitura administrativa de categorias inativas continua aguardando essa dependência.
+- **Verificações:** Contexto, typecheck, lint, cinco testes Vitest, build, reset local, 37 testes pgTAP, revisão de segredos e `git diff --check` aprovados.
+- **Próximo passo:** Iniciar a vertical de `admin_memberships` e `is_admin()` com testes de provisionamento privilegiado, negação de autopromoção e `search_path` fixo.
 
 ## Política de checkpoints
 
