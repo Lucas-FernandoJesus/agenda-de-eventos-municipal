@@ -47,11 +47,11 @@
 
 ## Último checkpoint de commit
 
-- **Data do checkpoint:** 2026-08-21
-- **Estado do checkpoint:** Prompt 06 parcial; categorias e perfis aprovados localmente, sem ligação com o Supabase remoto.
-- **Concluído neste checkpoint:** Criação automática de perfil, trigger de `updated_at`, grants por coluna, políticas RLS de leitura e atualização do próprio perfil e 18 testes de autorização e integridade.
+- **Data do checkpoint:** 2026-12-04
+- **Estado do checkpoint:** Prompt 06 parcial, sem alterações de código; categorias e perfis seguem aprovados localmente, sem ligação com o Supabase remoto.
+- **Concluído neste checkpoint:** README reescrito com uma seção em inglês para o portfólio, mantendo o conteúdo original em português.
 - **Pendente ou interrompido:** Criar `admin_memberships`, `is_admin()` e as demais tabelas do modelo; a leitura administrativa de categorias inativas continua aguardando essa dependência.
-- **Verificações:** Contexto, typecheck, lint, cinco testes Vitest, build, reset local, 37 testes pgTAP, revisão de segredos e `git diff --check` aprovados.
+- **Verificações:** Contexto e `git diff --check` aprovados (alteração somente de documentação).
 - **Próximo passo:** Iniciar a vertical de `admin_memberships` e `is_admin()` com testes de provisionamento privilegiado, negação de autopromoção e `search_path` fixo.
 
 ## Política de checkpoints
